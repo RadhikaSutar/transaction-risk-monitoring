@@ -1,7 +1,5 @@
 # transaction-risk-monitoring
 
-# E-commerce Transaction Risk Monitoring System
-
 Campus to Corporate Industry Readiness Challenge (Unique System Skills).
 Technology used: Java
 
