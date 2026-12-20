@@ -1,0 +1,46 @@
+ID       Amount   Status     Score  Risk
+TX101    2500     SUCCESS    0      LOW
+TX102    15000    FAILED     5      HIGH
+TX103    12000    SUCCESS    3      MEDIUM
+TX104    800      FAILED     2      MEDIUM
+TX105    10000    SUCCESS    4      HIGH
+TX106    500      PENDING    1      LOW
+TX107    7500     SUCCESS    0      LOW
+TX108    20000    FAILED     4      HIGH
+
+High-risk review queue:
+TX102 (score 5)
+TX105 (score 4)
+TX108 (score 4)
+
+BUSINESS SUMMARY
+Valid transactions: 8 | Successful: 4 | Failed: 3 | Pending: 1
+Successful payment value: INR 32,000 | Success rate: 50%
+Low: 3 | Medium: 2 | High: 3
+Highest-value transaction: TX108 (INR 20,000)
+
+Search TX103: Score 3, MEDIUM
+Search TX999: Not found
+
+LOGIC TESTS:
+Boundary (10000, 3 failed logins, KNOWN): Score 4, HIGH
+New record (9999, 2 failed logins, NEW): Score 1, LOW
+
+REJECTED ROWS (9):
+TX101, 9000, SUCCESS, 1, NEW  ->  Duplicate ID
+TX201, -500, SUCCESS, 0, KNOWN  ->  Negative amount
+(empty), 3000, SUCCESS, 0, KNOWN  ->  Missing ID
+TX202, abc, FAILED, 1, NEW  ->  Amount is not a number
+TX203, 4000, DONE, 0, KNOWN  ->  Unknown payment status
+TX204, 4000, SUCCESS, -1, KNOWN  ->  Negative failed logins
+TX205, 4000, SUCCESS, 1.5, KNOWN  ->  Failed logins is not a whole number
+TX206, 4000, SUCCESS, 1, MOBILE  ->  Unknown device
+KJHG, 4000, SUCCESS, 1, KNOWN  ->  Invalid ID format (use TX followed by numbers)
+
+SUMMARY AFTER BAD ROWS (valid unique records only, same as before):
+
+BUSINESS SUMMARY
+Valid transactions: 8 | Successful: 4 | Failed: 3 | Pending: 1
+Successful payment value: INR 32,000 | Success rate: 50%
+Low: 3 | Medium: 2 | High: 3
+Highest-value transaction: TX108 (INR 20,000)
